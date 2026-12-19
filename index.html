@@ -103,7 +103,7 @@ const nav=document.getElementById('links');document.getElementById('menu').oncli
  // Include every original and newly added gallery photograph.
  const cards=originals,total=cards.length;viewerPhotos=cards;cards.forEach((card,i)=>{card.querySelector('.open').onclick=()=>{viewerIndex=i;showViewerPhoto();viewer.classList.add('on');document.body.style.overflow='hidden'}});
  cards.forEach((card,i)=>{
-   const moods=['Golden Hour','The Everyday Edit','Above the Valley','City Portrait','Weekend Colour','A Little Exploring','Off-Duty'];
+   const moods=['Golden Hour','Mountain Air','Everyday Ease','Heritage Wander','City Frames','Off-Duty Calm','Weekend in Colour','Good Company','Monochrome Moment','The Open Road'];
    card.querySelector('span').innerHTML=moods[i%moods.length]+' <b>↗</b>';
    card.querySelector('button').setAttribute('aria-label','View '+moods[i%moods.length]+' portrait');
    card.querySelector('img').alt='Maharshi Trivedi — '+moods[i%moods.length];
