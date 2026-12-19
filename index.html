@@ -43,16 +43,13 @@ const nav=document.getElementById('links');document.getElementById('menu').oncli
  const stage=document.querySelector('.portrait-stage'),track=document.querySelector('.portrait-track');
  if(!stage||!track)return;
  const originals=[...track.querySelectorAll('.shot')];
- while(track.children.length<7){
-   const clone=originals[(track.children.length-originals.length)%originals.length].cloneNode(true);
-   track.appendChild(clone);
- }
- const cards=[...track.querySelectorAll('.shot')],total=cards.length;
+ // Keep only the seven original, individually supplied photos.
+ const cards=originals,total=cards.length;
  cards.forEach((card,i)=>{
    const moods=['Golden Hour','The Everyday Edit','Above the Valley','City Portrait','Weekend Colour','A Little Exploring','Off-Duty'];
    card.querySelector('span').innerHTML=moods[i%moods.length]+' <b>↗</b>';
-   card.querySelector('button').setAttribute('aria-label','View '+moods[i%4]+' portrait');
-   card.querySelector('img').alt='Maharshi Trivedi — '+moods[i%4];
+   card.querySelector('button').setAttribute('aria-label','View '+moods[i%moods.length]+' portrait');
+   card.querySelector('img').alt='Maharshi Trivedi — '+moods[i%moods.length];
    card.setAttribute('role','group');
  });
  let active=3,timer=null,startX=0; const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
